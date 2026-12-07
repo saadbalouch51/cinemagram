@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سینماگرام | آرشیو فیلم، سریال، انیمه و کارتون</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090b12;--panel:#121622;--panel2:#191f2e;--text:#f4f5f8;--muted:#a6adbd;--accent:#f5b942;--line:#252c3d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#25203a 0,transparent 38%),var(--bg);color:var(--text);font-family:Vazirmatn,sans-serif}
+header{padding:28px max(5vw,18px) 20px;border-bottom:1px solid var(--line);background:#090b12dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{font-size:28px;font-weight:800}.brand span{color:var(--accent)}.sub{color:var(--muted);font-size:13px}
+main{max-width:1250px;margin:auto;padding:26px 18px 70px}.hero{padding:25px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#1a2030,#111522);margin-bottom:22px}.hero h1{margin:0 0 8px;font-size:clamp(23px,4vw,36px)}.hero p{color:var(--muted);margin:0;line-height:1.9}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.stat{background:#0c101a;border:1px solid var(--line);border-radius:14px;padding:12px}.stat b{display:block;color:var(--accent);font-size:23px}.stat small{color:var(--muted)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.controls input,.controls select{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:12px;font:inherit;min-width:160px}.controls input{flex:1;min-width:220px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 16px;border-radius:999px;cursor:pointer;font:inherit}.tab.active{background:var(--accent);color:#17130a;border-color:var(--accent);font-weight:800}
+.note{color:var(--muted);font-size:13px;line-height:1.9;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#8c7139}.poster{aspect-ratio:2/3;background:linear-gradient(145deg,#34304d,#171d2a);display:flex;align-items:center;justify-content:center;color:#d9c9a4;font-size:42px;overflow:hidden}.poster img{width:100%;height:100%;object-fit:cover}.info{padding:11px}.info b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.info small{color:var(--muted);font-size:12px}.rating{color:var(--accent);font-size:12px;margin-top:5px}.status{text-align:center;padding:26px;color:var(--muted)}.load{display:block;margin:24px auto;background:var(--accent);color:#17130a;border:0;border-radius:12px;padding:12px 24px;font:inherit;font-weight:800;cursor:pointer}.load:disabled{opacity:.5;cursor:wait}
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:18px;z-index:10}.modal.show{display:grid}.dialog{max-width:650px;width:100%;max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}.dialog button{float:left;background:transparent;color:white;border:0;font-size:24px;cursor:pointer}.dialog h2{margin-top:0}.dialog p{line-height:2;color:#c4cada}
+footer{text-align:center;color:var(--muted);padding:24px;border-top:1px solid var(--line);font-size:12px}
+@media(max-width:600px){header{position:static}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.hero{padding:18px}}
+</style></head>
+<body>
+<header><div class="top"><div><div class="brand">سینما<span>گرام</span> 🎬</div><div class="sub">آرشیو فیلم، سریال، انیمه و کارتون</div></div><div class="sub">نسخه گسترش‌یافته</div></div></header>
+<main>
+<section class="hero"><h1>دنیای سرگرمی، یک‌جا</h1><p>عنوان‌ها را جستجو کن، دسته‌بندی را عوض کن و برای دیدن جزئیات روی هر کارت بزن. اطلاعات تازه از پایگاه‌های عمومی دریافت می‌شود.</p>
+<div class="stats"><div class="stat"><b>۴۵۰</b><small>هدف فیلم سینمایی</small></div><div class="stat"><b>۴۵۰</b><small>هدف سریال</small></div><div class="stat"><b>۹۰</b><small>هدف انیمه</small></div><div class="stat"><b>∞</b><small>کارتون؛ در حال گسترش</small></div></div></section>
+<div class="tabs" id="tabs"><button class="tab active" data-kind="movie">🎬 فیلم‌ها</button><button class="tab" data-kind="series">📺 سریال‌ها</button><button class="tab" data-kind="anime">🌸 انیمه‌ها</button><button class="tab" data-kind="cartoon">🧸 کارتون‌ها</button></div>
+<div class="controls"><input id="search" placeholder="جستجوی نام اثر..."><select id="sort"><option value="popular">پیش‌فرض</option><option value="az">نام الفبایی</option></select></div>
+<div class="note" id="note">در حال دریافت اطلاعات از منابع عمومی...</div>
+<div class="grid" id="grid"></div><div class="status" id="status">در حال بارگذاری...</div><button class="load" id="load" hidden>نمایش عنوان‌های بیشتر</button>
+</main>
+<div class="modal" id="modal"><div class="dialog"><button id="close" aria-label="بستن">×</button><div id="detail"></div></div></div>
+<footer>سینماگرام · اطلاعات و پوسترها از سرویس‌های عمومی دریافت می‌شوند. اتصال اینترنت برای بارگذاری آرشیو لازم است.</footer>
+<script>
+const $=s=>document.querySelector(s);let kind='movie',items=[],shown=0,page=0,loading=false,query='';
+const grid=$('#grid'),status=$('#status'),load=$('#load');
+function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function titleOf(x){return x.title_fa||x.title||x.name||x.original_title||'بدون عنوان'}
+function card(x){let title=titleOf(x),year=x.year||x.premiered?.slice(0,4)||x.aired?.from?.slice(0,4)||x.release_date?.slice(0,4)||'—',img=x.image||x.poster_path||'',rating=x.rating||x.score||x.vote_average||'—';if(img&&img.startsWith('/'))img='https://image.tmdb.org/t/p/w342'+img;return `<article class="card" data-id="${escapeHTML(x._id)}"><div class="poster">${img?`<img loading="lazy" src="${escapeHTML(img)}" alt="${escapeHTML(title)}" onerror="this.remove()">`:'✦'}</div><div class="info"><b>${escapeHTML(title)}</b><small>${escapeHTML(year)} · ${escapeHTML((x.genres||[]).slice(0,2).join('، ')||x.typeLabel||'')}</small><div class="rating">★ ${escapeHTML(rating)}</div></div></article>`}
+function draw(){let filtered=items.filter(x=>titleOf(x).toLowerCase().includes(query.toLowerCase()));if($('#sort').value==='az')filtered.sort((a,b)=>titleOf(a).localeCompare(titleOf(b)));let slice=filtered.slice(0,shown);grid.innerHTML=slice.map(card).join('');$('#note').textContent=`${filtered.length.toLocaleString('fa-IR')} عنوان دریافت‌شده در این بخش`;status.textContent=filtered.length?'':'موردی پیدا نشد.';load.hidden=shown>=filtered.length;load.disabled=loading}
+function reset(){items=[];shown=0;page=0;grid.innerHTML='';status.textContent='در حال دریافت اطلاعات...';load.hidden=true;fetchMore()}
+async function fetchMore(){if(loading)return;loading=true;load.disabled=true;status.textContent='در حال دریافت عنوان‌ها...';try{let data=[];
+if(kind==='series'||kind==='cartoon'){let p=page;let r=await fetch(`https://api.tvmaze.com/shows?page=${p}`);if(!r.ok)throw Error('API');data=await r.json();data=data.filter(x=>kind==='cartoon'?x.genres?.includes('Animation'):!x.genres?.includes('Animation'));data=data.map(x=>({_id:'tv'+x.id,title:x.name,year:x.premiered?.slice(0,4),genres:x.genres,image:x.image?.medium,rating:x.rating?.average||'—',summary:x.summary?.replace(/<[^>]*>/g,' '),typeLabel:'سریال'}));page++}
+else if(kind==='anime'){let r=await fetch(`https://api.jikan.moe/v4/top/anime?page=${page+1}&limit=25`);if(!r.ok)throw Error('API');let j=await r.json();data=j.data.map(x=>({_id:'an'+x.mal_id,title:x.title,year:x.year||x.aired?.prop?.from?.year,genres:x.genres?.map(g=>g.name)||[],image:x.images?.jpg?.image_url,rating:x.score||'—',summary:x.synopsis,typeLabel:'انیمه'}));page++}
+else {let q=`SELECT ?item ?itemLabel ?date ?poster WHERE {?item wdt:P31/wdt:P279* wd:Q11424; wdt:P577 ?date. OPTIONAL {?item wdt:P18 ?poster.} SERVICE wikibase:label { bd:serviceParam wikibase:language "fa,en". } } ORDER BY DESC(?date) LIMIT 100 OFFSET ${page*100}`;let r=await fetch('https://query.wikidata.org/sparql?format=json&query='+encodeURIComponent(q),{headers:{'Accept':'application/sparql-results+json'}});if(!r.ok)throw Error('API');let j=await r.json();data=j.results.bindings.map((b,i)=>({_id:'wd'+(page*100+i),title:b.itemLabel?.value||'Movie',year:b.date?.value?.slice(0,4),genres:[],image:b.poster?.value||'',rating:'—',summary:'اطلاعات تکمیلی این اثر در منبع عمومی ثبت شده است.',typeLabel:'فیلم'}));page++}
+if(!data.length){status.textContent='عنوان بیشتری در این منبع موجود نیست.';load.hidden=true}else{items.push(...data);shown=Math.min(items.length,shown+24);draw();status.textContent='';}
+}catch(e){status.textContent='دریافت اطلاعات ممکن نشد. اتصال اینترنت را بررسی کن و دوباره تلاش کن.';$('#note').textContent='این آرشیو برای دریافت اطلاعات به اینترنت نیاز دارد.'}finally{loading=false;load.disabled=false}}
+$('#tabs').addEventListener('click',e=>{let b=e.target.closest('button[data-kind]');if(!b)return;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));kind=b.dataset.kind;reset()});
+$('#search').addEventListener('input',e=>{query=e.target.value;shown=items.length;draw()});$('#sort').addEventListener('change',draw);load.addEventListener('click',()=>{if(shown<items.length){shown=Math.min(items.length,shown+24);draw()}else fetchMore()});
+grid.addEventListener('click',e=>{let c=e.target.closest('.card');if(!c)return;let x=items.find(i=>i._id===c.dataset.id);if(!x)return;$('#detail').innerHTML=`<h2>${escapeHTML(titleOf(x))}</h2><p><b>سال:</b> ${escapeHTML(x.year||'نامشخص')}　 <b>امتیاز:</b> ${escapeHTML(x.rating||'—')}</p><p><b>ژانر:</b> ${escapeHTML((x.genres||[]).join('، ')||'ثبت نشده')}</p><p>${escapeHTML(x.summary||'خلاصه داستان در منبع دریافت‌شده موجود نیست.')}</p>`;$('#modal').classList.add('show')});
+$('#close').onclick=()=>$('#modal').classList.remove('show');$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.remove('show')});
+reset();
+</script></body></html>
