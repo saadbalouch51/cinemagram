@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>مدیریت سینما بلوچ</title>
+<style>
+:root{--bg:#F2F5F8;--surface:#fff;--ink:#13202E;--muted:#5B6B7C;--line:#D5DDE6;--accent:#B4690E;--accent-ink:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1B29;--surface:#162A3F;--ink:#E9F1F8;--muted:#9DB0C3;--line:#263F58;--accent:#F0B04A;--accent-ink:#1B1204}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,"IRANSans",Tahoma,system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:24px;margin:12px 0 4px} h2{font-size:18px;margin:0 0 10px}
+.note{color:var(--muted);font-size:14px;margin:0 0 12px}
+section{background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:16px;margin:14px 0}
+label{display:block;margin:10px 0 4px;font-weight:700;font-size:15px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:90px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hint{color:var(--muted);font-size:13px;margin:2px 0 0}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:8px;padding:11px 18px;background:var(--accent);color:var(--accent-ink);margin-top:14px}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1.5px solid var(--line)}
+.item:first-child{border-top:0}
+.item button{margin:0;padding:6px 12px;font-size:14px}
+#out{min-height:160px;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.msg{color:var(--accent);font-weight:700;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>مدیریت سینما بلوچ</h1>
+  <p class="note">این صفحه چیزی را خودش روی سایت ذخیره نمی‌کند. فقط فایل movies.js را می‌سازد و شما آن را در GitHub جایگزین می‌کنید. فقط محتوایی را اضافه کنید که مالک آن هستید یا اجازه انتشارش را دارید.</p>
+
+  <section>
+    <h2>افزودن فیلم یا سریال</h2>
+    <label for="title">عنوان</label>
+    <input id="title" autocomplete="off">
+    <label for="kind">نوع</label>
+    <select id="kind"><option>فیلم</option><option>سریال</option></select>
+    <label for="year">سال ساخت</label>
+    <input id="year" inputmode="numeric" placeholder="مثلاً 2020">
+    <label for="genres">ژانرها</label>
+    <input id="genres" placeholder="درام، کمدی">
+    <p class="hint">با ویرگول جدا کنید.</p>
+    <label for="rating">امتیاز از ۰ تا ۱۰</label>
+    <input id="rating" inputmode="decimal" placeholder="7.5">
+    <label for="desc">توضیح</label>
+    <textarea id="desc"></textarea>
+    <label for="link">لینک پست کانال تلگرام</label>
+    <input id="link" dir="ltr" placeholder="https://t.me/cinemagram_officiall/12">
+    <label for="video">ویدیو برای پخش در سایت</label>
+    <input id="video" dir="ltr" placeholder="videos/film.mp4 یا https://...mp4">
+    <p class="hint">مسیر فایل داخل مخزن یا لینک مستقیم mp4. اختیاری است.</p>
+    <label for="eps">قسمت‌ها (فقط سریال)</label>
+    <textarea id="eps" dir="rtl" placeholder="قسمت ۱ | https://t.me/cinemagram_officiall/20 | videos/e1.mp4"></textarea>
+    <p class="hint">هر قسمت در یک خط: عنوان | لینک تلگرام | مسیر ویدیو. دو بخش آخر اختیاری‌اند، ولی یکی‌شان لازم است.</p>
+    <button type="button" id="add">افزودن به فهرست</button>
+    <div class="msg" id="msg" role="status"></div>
+  </section>
+
+  <section>
+    <h2>فهرست فعلی</h2>
+    <div id="list"></div>
+  </section>
+
+  <section>
+    <h2>فایل movies.js</h2>
+    <p class="note">بعد از افزودن، این متن را کپی کنید و در GitHub جای کل محتوای movies.js بگذارید.</p>
+    <textarea id="out" readonly aria-label="محتوای movies.js"></textarea>
+    <button type="button" id="copy">کپی متن</button>
+  </section>
+</div>
+
+<script src="movies.js"></script>
+<script>
+const list = (typeof MOVIES !== "undefined" && Array.isArray(MOVIES)) ? MOVIES.slice() : [];
+const $ = id => document.getElementById(id);
+const say = t => { $("msg").textContent = t; };
+
+function build() {
+  const header = "/* پایگاه اطلاعات فیلم‌ها و سریال‌های سینما بلوچ */\n";
+  $("out").value = header + "const MOVIES = " + JSON.stringify(list, null, 2) + ";\n";
+}
+
+function renderList() {
+  const box = $("list");
+  box.replaceChildren();
+  if (!list.length) {
+    const p = document.createElement("p");
+    p.className = "note"; p.textContent = "فهرست خالی است.";
+    box.append(p);
+  }
+  list.forEach((m, i) => {
+    const row = document.createElement("div"); row.className = "item";
+    const name = document.createElement("span");
+    name.textContent = m.title + (m.episodes && m.episodes.length ? " (" + m.episodes.length + " قسمت)" : "");
+    const del = document.createElement("button"); del.type = "button"; del.className = "ghost"; del.textContent = "حذف";
+    del.addEventListener("click", () => { list.splice(i, 1); renderList(); say("حذف شد."); });
+    row.append(name, del); box.append(row);
+  });
+  build();
+}
+
+const okUrl = u => /^https?:\/\/\S+$/i.test(u);
+const okSrc = u => okUrl(u) || /^[\w\-\/.%]+\.(mp4|webm|m4v|mov)$/i.test(u);
+
+$("add").addEventListener("click", () => {
+  const title = $("title").value.trim();
+  if (!title) return say("عنوان را بنویسید.");
+  const m = { title, kind: $("kind").value };
+  const year = $("year").value.trim();
+  if (/^\d{4}$/.test(year)) m.year = Number(year);
+  const genres = $("genres").value.replace(/،/g, ",").split(",").map(g => g.trim()).filter(Boolean);
+  if (genres.length) m.genres = genres;
+  const rating = parseFloat($("rating").value.replace("٫", "."));
+  if (!isNaN(rating) && rating >= 0 && rating <= 10) m.rating = rating;
+  const desc = $("desc").value.trim();
+  if (desc) m.desc = desc;
+  const link = $("link").value.trim();
+  if (link) { if (!okUrl(link)) return say("لینک تلگرام باید با https:// شروع شود."); m.link = link; }
+  const video = $("video").value.trim();
+  if (video) { if (!okSrc(video)) return say("مسیر ویدیو باید mp4 یا لینک https باشد."); m.video = video; }
+
+  const eps = [];
+  for (const line of $("eps").value.split("\n")) {
+    if (!line.trim()) continue;
+    const [t, l, v] = line.split("|").map(x => (x || "").trim());
+    if (!t) return say("عنوان قسمت در یکی از خط‌ها خالی است.");
+    const ep = { title: t };
+    if (l) { if (!okUrl(l)) return say("لینک قسمت «" + t + "» درست نیست."); ep.link = l; }
+    if (v) { if (!okSrc(v)) return say("ویدیوی قسمت «" + t + "» درست نیست."); ep.video = v; }
+    if (!ep.link && !ep.video) return say("برای قسمت «" + t + "» لینک یا ویدیو بگذارید.");
+    eps.push(ep);
+  }
+  if (eps.length) m.episodes = eps;
+  m.added = new Date().toISOString().slice(0, 10);
+
+  list.push(m);
+  ["title", "year", "genres", "rating", "desc", "link", "video", "eps"].forEach(id => $(id).value = "");
+  renderList();
+  say("به فهرست اضافه شد. حالا متن پایین را کپی کنید.");
+});
+
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("out").value); say("کپی شد."); }
+  catch (e) { $("out").select(); say("متن انتخاب شد. با نگه‌داشتن انگشت روی آن، Copy را بزنید."); }
+});
+
+renderList();
+</script>
+</body>
+</html>
